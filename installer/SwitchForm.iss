@@ -66,8 +66,10 @@ Root: HKCU; Subkey: "Software\Microsoft\Windows\CurrentVersion\Run"; ValueType: 
 
 [Run]
 Filename: "{app}\{#ExeName}"; Description: "Start {#AppName} now"; Flags: nowait postinstall skipifsilent
-; After a silent update: back in the tray, with a pop-up saying it was updated.
-Filename: "{app}\{#ExeName}"; Parameters: "--updated"; Flags: nowait skipifnotsilent
+; After a silent update: back in the tray, with a pop-up saying it was updated. A silent first install starts it
+; quietly.
+Filename: "{app}\{#ExeName}"; Parameters: "--updated"; Flags: nowait skipifnotsilent; Check: IsUpdate
+Filename: "{app}\{#ExeName}"; Parameters: "--autostart"; Flags: nowait skipifnotsilent; Check: IsFirstInstall
 
 [UninstallRun]
 ; Close a running copy first (--quit waits until it has exited).
@@ -77,9 +79,24 @@ Filename: "{app}\{#ExeName}"; Parameters: "--quit"; Flags: runhidden waituntilte
 Type: filesandordirs; Name: "{userappdata}\{#AppName}\Updates"
 
 [Code]
+var
+  WasInstalled: Boolean;
+
+// Read before anything is installed: by the time [Run] runs, this install has registered itself too.
+function InitializeSetup: Boolean;
+begin
+  WasInstalled := RegKeyExists(HKCU, 'Software\Microsoft\Windows\CurrentVersion\Uninstall\{A4992581-6F82-4E6B-800E-F061D9C86D48}_is1');
+  Result := True;
+end;
+
 function IsFirstInstall: Boolean;
 begin
-  Result := not RegKeyExists(HKCU, 'Software\Microsoft\Windows\CurrentVersion\Uninstall\{A4992581-6F82-4E6B-800E-F061D9C86D48}_is1');
+  Result := not WasInstalled;
+end;
+
+function IsUpdate: Boolean;
+begin
+  Result := WasInstalled;
 end;
 
 // Settings (%APPDATA%\SwitchForm) stay; only the start-up entry, which points at the removed exe, goes.

@@ -2,6 +2,11 @@
 
 Each release's notes; the release workflow copies a version's section onto its GitHub release.
 
+## 0.1.0.1
+
+- The installer tells a first install from an update: a silent first install now starts SwitchForm quietly instead
+  of saying it was updated.
+
 ## 0.1.0.0
 
 - First release: a Windows 11 style flyout to pick the output and input devices, with volume and mute.
