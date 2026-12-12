@@ -1562,7 +1562,7 @@ impl App {
                     }
                     Some(_) => {
                         let ago = up.last_check().map(|c| ago(c.elapsed())).unwrap_or_default();
-                        card_of(G_CHECK, t.accent, format!("SwitchForm {current} is up to date"), format!("Checked {ago}"), false, Some((Hit::UpdateCheck, "Check now", false)))
+                        card_of(G_CHECK, t.accent, "You're up to date".into(), format!("Version {current} · checked {ago}"), false, Some((Hit::UpdateCheck, "Check now", false)))
                     }
                     None => card_of(G_SYNC, t.text2, format!("SwitchForm {current}"), "Not checked yet".into(), false, Some((Hit::UpdateCheck, "Check now", false))),
                 }

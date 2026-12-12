@@ -23,6 +23,7 @@ pub const CLASS: PCWSTR = w!("SwitchForm.Popup");
 const H: f32 = 64.0;
 const G_WARNING: char = '\u{E7BA}';
 const G_INFO: char = '\u{E946}';
+const G_CHECK: char = '\u{E73E}';
 
 pub enum Note {
     Switched(Device),
@@ -31,6 +32,8 @@ pub enum Note {
     /// Windows refused the switch (the device's name).
     Failed(String),
     Info(String),
+    /// SwitchForm was just updated to this version.
+    Updated(String),
 }
 
 pub struct Osd {
@@ -126,6 +129,7 @@ impl App {
             }
             Note::Failed(name) => (G_WARNING, "Couldn't switch".to_string(), name.clone(), t.danger),
             Note::Info(s) => (G_INFO, s.clone(), String::new(), t.text2),
+            Note::Updated(v) => (G_CHECK, "SwitchForm was updated".to_string(), format!("Version {v}"), t.accent),
         };
 
         // The monitor the user is looking at: the foreground window's, else the cursor's.

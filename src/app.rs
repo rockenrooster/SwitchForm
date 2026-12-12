@@ -410,7 +410,7 @@ impl App {
         trim_memory();
         if updated {
             win::log(&format!("updated to {}", crate::VERSION));
-            self.osd_show(Note::Info(format!("SwitchForm updated to {}", crate::VERSION)));
+            self.osd_show(Note::Updated(crate::VERSION.to_string()));
         }
         if !quiet {
             self.show_flyout();

@@ -2,6 +2,11 @@
 
 Each release's notes; the release workflow copies a version's section onto its GitHub release.
 
+## 0.1.0.2
+
+- Settings: "You're up to date" with the version and when it was checked, no longer cut short.
+- The pop-up after an update has a check mark and the new version.
+
 ## 0.1.0.1
 
 - The installer tells a first install from an update: a silent first install now starts SwitchForm quietly instead
