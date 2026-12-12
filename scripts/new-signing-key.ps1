@@ -40,9 +40,8 @@ if (Test-Path $private) {
 
 if ($Upload) {
     # The environment: only tags v* may deploy to it, so no workflow on a branch can read its secret.
-    gh api -X PUT "repos/$Repository/environments/release" --input - *> $null @'
-{"deployment_branch_policy":{"protected_branches":false,"custom_branch_policies":true}}
-'@
+    '{"deployment_branch_policy":{"protected_branches":false,"custom_branch_policies":true}}' |
+        gh api -X PUT "repos/$Repository/environments/release" --input - | Out-Null
     if ($LASTEXITCODE) { throw 'Could not create the "release" environment.' }
     $policies = gh api "repos/$Repository/environments/release/deployment-branch-policies" --jq '.branch_policies[] | .name + ":" + .type'
     if ($policies -notcontains 'v*:tag') {
